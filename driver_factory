@@ -1,0 +1,13 @@
+from selenium import webdriver
+
+
+class Config:
+    def __init__(self,driver=None):
+        self.driver = driver
+
+    def setup(self):
+        self.driver=webdriver.Chrome()
+        self.driver.get("https://v2.zenclass.in/login")
+        self.driver.maximize_window()
+        return self.driver
+
