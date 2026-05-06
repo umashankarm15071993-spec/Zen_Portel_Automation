@@ -1,0 +1,167 @@
+
+from selenium.webdriver.common.by import By
+from selenium.webdriver.support.wait import WebDriverWait
+from selenium.webdriver.support import expected_conditions as EC
+from Zen_Portel.Locater.locater import Locators
+
+
+class LoginPagePom:
+
+    def __init__(self,driver):
+        self.driver=driver
+        self.wait=WebDriverWait(driver,10)
+
+    def enter_username(self,username):
+        us_element=self.wait.until(
+            EC.presence_of_element_located(Locators.textbox_username_Xpath))
+        us_element.clear()
+        us_element.send_keys(username)
+
+    def enter_password(self,password):
+        ps_element=self.wait.until(EC.presence_of_element_located(Locators.textbox_password_Id))
+        ps_element.clear()
+        ps_element.send_keys(password)
+
+    def click_sign(self):
+        sign_element=self.wait.until(EC.element_to_be_clickable(Locators.Button_Sign_Xpath))
+        sign_element.click()
+
+    def click_logout_dropdown(self):
+
+        self.wait.until(
+            EC.invisibility_of_element_located((By.CSS_SELECTOR, ".MuiBackdrop-root"))
+        )
+
+        lg_dd = self.wait.until(
+            EC.visibility_of_element_located(Locators.logout_drop_down_class_name)
+        )
+
+        for _ in range(3):
+            try:
+                lg_dd.click()
+                return
+            except:
+                self.wait.until(
+                    EC.invisibility_of_element_located((By.CSS_SELECTOR, ".MuiBackdrop-root"))
+                )
+        self.driver.execute_script("arguments[0].click();", lg_dd)
+
+    def click_logout_btn(self):
+
+           self.wait.until(
+               EC.invisibility_of_element_located((By.CSS_SELECTOR, ".MuiBackdrop-root"))
+           )
+
+           logout_btn = self.wait.until(
+               EC.element_to_be_clickable(Locators.Logout_btn_Link_txt)
+           )
+
+           self.driver.execute_script("arguments[0].scrollIntoView(true);", logout_btn)
+
+           for _ in range(3):
+               try:
+                   logout_btn.click()
+                   return
+               except:
+                   self.wait.until(
+                       EC.invisibility_of_element_located((By.CSS_SELECTOR, ".MuiBackdrop-root"))
+                   )
+
+           self.driver.execute_script("arguments[0].click();", logout_btn)
+
+    def password_field_empty_error_message(self):
+        error = self.wait.until(
+            EC.visibility_of_element_located(Locators.password_field_empty_error_message)
+        )
+        return error.text
+
+    def empty_fields_error_message(self):
+        error = self.wait.until(
+            EC.visibility_of_element_located(Locators.empty_fields_error_message)
+        )
+        return error.text
+
+    def email_field_empty_error_message(self):
+        error = self.wait.until(
+            EC.visibility_of_element_located(Locators.email_field_empty_error_message)
+        )
+        return error.text
+
+    def incorrect_password_error_message(self):
+        error = self.wait.until(
+            EC.visibility_of_element_located(Locators.incorrect_password_error_message)
+        )
+        return error.text
+
+    def incorrect_email_error_message(self):
+        error = self.wait.until(
+            EC.visibility_of_element_located(Locators.incorrect_email_error_message)
+        )
+        return error.text
+
+    def password_masking(self):
+        element=self.wait.until(EC.visibility_of_element_located(Locators.textbox_password_Id))
+        return element.get_attribute("type")
+
+    def checkbox_selected(self):
+        element=self.wait.until(EC.presence_of_element_located(Locators.rem_checkbox_xpath))
+        return element.is_selected()
+
+    def checkbox_enabled(self):
+        element=self.wait.until(EC.presence_of_element_located(Locators.rem_checkbox_xpath))
+        return element.is_enabled()
+
+    def forgot_password(self):
+
+        fr_pass=self.wait.until(EC.presence_of_element_located(Locators.forget_password_class))
+        return fr_pass.click()
+
+    def forgot_password_displayed(self):
+        fr_pass_display=self.wait.until(EC.presence_of_element_located(Locators.forget_password_class))
+        return fr_pass_display.is_displayed()
+
+
+    def get_forget_password_email_type(self):
+        element = self.wait.until(
+            EC.visibility_of_element_located(Locators.forget_password_email_xpath)
+        )
+        return element.get_attribute("type")
+
+    def get_forget_password_email_value(self):
+        element = self.wait.until(
+            EC.visibility_of_element_located(Locators.forget_password_email_xpath)
+        )
+        return element.get_attribute("value")
+
+    def is_signin_visible(self):
+        element = self.wait.until(
+            EC.visibility_of_element_located(Locators.Button_Sign_Xpath)
+        )
+        return element.is_displayed()
+
+    def is_signin_enabled(self):
+        element = self.wait.until(
+            EC.visibility_of_element_located(Locators.Button_Sign_Xpath)
+        )
+        return element.is_enabled()
+
+    def get_signin_text(self):
+        element = self.wait.until(
+            EC.visibility_of_element_located(Locators.Button_Sign_Xpath)
+        )
+        return element.text
+
+    def fn_click_sign(self):
+        element = self.wait.until(
+            EC.element_to_be_clickable(Locators.Button_Sign_Xpath)
+        )
+        element.click()
+
+    def click_back(self):
+        self.driver.back()
+
+    def get_logout_options(self):
+        elements = self.wait.until(
+            EC.presence_of_all_elements_located(Locators.Logout_btn_Link_txt)
+        )
+        return [el.text.strip() for el in elements]
