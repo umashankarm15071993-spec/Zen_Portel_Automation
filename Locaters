@@ -1,0 +1,21 @@
+
+from selenium.webdriver.common.by import By
+class Locators:
+        textbox_username_Xpath=(By.XPATH,"//input[@id=':r1:']")
+        textbox_password_Id=(By.ID,":r2:")
+        Button_Sign_Xpath=(By.XPATH,"//button[@type='submit']")
+        logout_drop_down_class_name=(By.CLASS_NAME,"avatar-profile-name")
+        Logout_btn_Link_txt=(By.XPATH,"//div[contains(text(),'Log out')]")
+
+        empty_fields_error_message=(By.XPATH,"//p[contains(text(),'Email and password required!')]")
+        password_field_empty_error_message=(By.XPATH,"//div[@class='login-content-wrapper d-flex justify-content-center']")
+        email_field_empty_error_message=(By.XPATH,"//*[@id=':r1:-helper-text']")
+        incorrect_password_error_message=(By.XPATH,"//*[@id=':r2:-helper-text']")
+        incorrect_email_error_message=(By.XPATH,"//p[contains(text(),'*Invalid email!')]")
+
+        rem_checkbox_xpath=(By.XPATH,"//input[@aria-label='Checkbox demo']")
+        forget_password_class=(By.CLASS_NAME,"forgot-text-container")
+        forget_password_email_xpath=(By.XPATH,"//div[@class='forgot-content-wrapper d-flex justify-content-center']")
+
+
+
